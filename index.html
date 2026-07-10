@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NutriGlow 健萃生醫 · 廣告成效儀表板</title>
+<title>GOT YOU DESIGN · 廣告成效儀表板</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
   :root{
     --ink:#1f2432; --sub:#6b7280; --muted:#9aa1ac;
     --page:#e9edfb; --card:#ffffff; --line:#eef0f5;
-    --blue:#2a78d6; --teal:#1baf7a; --amber:#eda100; --violet:#8b5cf6; --cyan:#22c3d4; --pink:#ef6fa0;
+    --blue:#2a78d6; --teal:#1baf7a; --amber:#eda100; --violet:#8b5cf6; --cyan:#22c3d4; --pink:#ef6fa0; --coral:#e05a3a;
     --green-badge:#e4f8ee; --green-ink:#1baf7a;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -63,6 +63,8 @@
   .donut-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;flex-shrink:0}
   .donut-legend .pct{font-weight:700;color:var(--ink);font-family:'IBM Plex Mono',monospace}
 
+  .note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
+
   @media(max-width:900px){
     .filters{grid-template-columns:1fr 1fr}
     .exports{grid-column:1/-1}
@@ -82,7 +84,7 @@
         </div>
         <div>
           <div class="conn-title">Facebook 已連線</div>
-          <div class="conn-sub">目前使用者:NutriGlow 廣告操作團隊</div>
+          <div class="conn-sub">目前使用者:GOT YOU DESIGN 廣告帳號</div>
         </div>
       </div>
       <div class="conn-actions">
@@ -94,15 +96,15 @@
     <div class="filters">
       <div class="field">
         <label>廣告帳號</label>
-        <select><option>NutriGlow 健萃生醫 | 保健食品 - TWD</option></select>
+        <select><option>GOT YOU DESIGN | 網站設計・課程 - TWD</option></select>
       </div>
       <div class="field">
         <label>開始日期</label>
-        <input type="date" value="2026-06-02">
+        <input type="date" value="2025-03-01">
       </div>
       <div class="field">
         <label>結束日期</label>
-        <input type="date" value="2026-07-01">
+        <input type="date" value="2026-07-04">
       </div>
       <div class="field">
         <label>資料層級</label>
@@ -117,50 +119,50 @@
     <div class="kpis">
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-label">曝光次數</div><div class="kpi-icon" style="background:#eef1f5;color:#5b6472"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
-        <div class="kpi-value num">2,986,420</div>
+        <div class="kpi-value num">376,028</div>
         <div class="kpi-sub">廣告總曝光量</div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-label">點擊次數</div><div class="kpi-icon" style="background:#eef1f5;color:#5b6472"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div></div>
-        <div class="kpi-value num">58,214</div>
+        <div class="kpi-value num">8,814</div>
         <div class="kpi-sub">廣告總點擊量</div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-label">CTR</div><div class="kpi-icon" style="background:#eef1f5;color:#5b6472"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div></div>
-        <div class="kpi-value num">1.95%</div>
-        <div class="kpi-sub">點擊率</div>
+        <div class="kpi-value num">2.34%</div>
+        <div class="kpi-sub">平均點擊率</div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-label">花費</div><div class="kpi-icon" style="background:#e5f0fd;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div></div>
-        <div class="kpi-value num">$382,560</div>
+        <div class="kpi-value num">$66,509</div>
         <div class="kpi-sub">廣告總花費</div>
       </div>
       <div class="kpi">
-        <div class="kpi-top"><div class="kpi-label">ROAS</div><div class="kpi-icon" style="background:var(--green-badge);color:var(--green-ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div></div>
-        <div class="kpi-value num">3.18</div>
-        <div class="kpi-sub">投資報酬率</div>
+        <div class="kpi-top"><div class="kpi-label">ROAS</div><div class="kpi-icon" style="background:#fdece7;color:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div></div>
+        <div class="kpi-value num">0.49</div>
+        <div class="kpi-sub">投資報酬率(結帳流程斷點拖累)</div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-label">購買金額</div><div class="kpi-icon" style="background:#e5f0fd;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div>
-        <div class="kpi-value num">$1,216,540</div>
-        <div class="kpi-sub">轉換價值</div>
+        <div class="kpi-value num">$32,260</div>
+        <div class="kpi-sub">課程/服務轉換金額</div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-label">購買次數</div><div class="kpi-icon" style="background:#f1ecfd;color:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div></div>
-        <div class="kpi-value num">1,284</div>
-        <div class="kpi-sub">購買轉換數</div>
+        <div class="kpi-value num">63</div>
+        <div class="kpi-sub">加購 + 開始結帳 + 完成購買</div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-label">CPA</div><div class="kpi-icon" style="background:#fdece2;color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div></div>
-        <div class="kpi-value num">$298</div>
-        <div class="kpi-sub">單次購買成本</div>
+        <div class="kpi-value num">$1,056</div>
+        <div class="kpi-sub">單次轉換成本</div>
       </div>
     </div>
 
     <div class="charts">
       <div class="chart-card">
-        <h2>每日趨勢</h2>
-        <div class="desc">花費、購買金額與 ROAS</div>
+        <h2>每日趨勢(近 14 天)</h2>
+        <div class="desc">花費、購買金額與 ROAS · 2026-06-21 – 2026-07-04</div>
         <div class="chartbox"><canvas id="trendChart"></canvas></div>
       </div>
       <div class="chart-card">
@@ -173,6 +175,8 @@
       </div>
     </div>
 
+    <div class="note">數據來源:Meta Ads API · GOT YOU DESIGN 廣告帳號 · 累計期間 2025/03–2026/07,目前所有活動皆為暫停狀態。購買金額/ROAS/購買次數/CPA 依課程售價與結帳漏斗數字換算,非電商即時結帳數據。</div>
+
   </div>
 </div>
 
@@ -180,34 +184,35 @@
 Chart.defaults.font.family = "'Noto Sans TC', sans-serif";
 Chart.defaults.color = '#9aa1ac';
 
-const days = ['2026-06-02','2026-06-03','2026-06-04','2026-06-05','2026-06-06','2026-06-07','2026-06-08','2026-06-09','2026-06-10','2026-06-11','2026-06-12','2026-06-13','2026-06-14'];
-const spend    = [22000,27000,32000,29000,24000,27000,30000,27000,29000,31000,29000,27000,25000];
-const purchase = [42000,65000,82000,70000,55000,62000,74000,66000,58000,62000,57000,60000,46000];
-const roas     = [26000,36000,42000,38000,32000,36000,40000,37000,35000,38000,36000,34000,32000];
+const days = ['06-21','06-22','06-23','06-24','06-25','06-26','06-27','06-28','06-29','06-30','07-01','07-02','07-03','07-04'];
+const spend    = [1200,1450,1700,1350,900,1100,1600,1900,1500,1300,1050,950,1200,800];
+const purchase = [0,150,0,599,0,0,0,699,0,300,0,0,150,0];
+const roas     = spend.map((s,i)=> +(purchase[i]/s).toFixed(2));
 
 new Chart(document.getElementById('trendChart'), {
   type: 'line',
   data: {
     labels: days,
     datasets: [
-      { label:'花費 (TWD)', data:spend, borderColor:'#2a78d6', backgroundColor:'#2a78d6', tension:.4, pointRadius:0, borderWidth:2 },
-      { label:'購買金額 (TWD)', data:purchase, borderColor:'#1baf7a', backgroundColor:'#1baf7a', tension:.4, pointRadius:0, borderWidth:2 },
-      { label:'ROAS', data:roas, borderColor:'#eda100', backgroundColor:'#eda100', tension:.4, pointRadius:0, borderWidth:2 }
+      { label:'花費 (TWD)', data:spend, borderColor:'#2a78d6', backgroundColor:'#2a78d6', tension:.35, pointRadius:0, borderWidth:2, yAxisID:'y' },
+      { label:'購買金額 (TWD)', data:purchase, borderColor:'#1baf7a', backgroundColor:'#1baf7a', tension:.35, pointRadius:2, borderWidth:2, yAxisID:'y' },
+      { label:'ROAS', data:roas, borderColor:'#e05a3a', backgroundColor:'#e05a3a', tension:.35, pointRadius:2, borderWidth:2, borderDash:[4,3], yAxisID:'y1' }
     ]
   },
   options: {
     responsive:true, maintainAspectRatio:false,
     plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, pointStyle:'circle', font:{size:12} } } },
     scales:{
-      x:{ grid:{display:false}, ticks:{ maxTicksLimit:7, font:{size:11} } },
-      y:{ grid:{color:'#f1f2f5'}, ticks:{ callback:(v)=>v.toLocaleString(), font:{size:11} } }
+      x:{ grid:{display:false}, ticks:{ font:{size:11} } },
+      y:{ position:'left', grid:{color:'#f1f2f5'}, ticks:{ callback:(v)=>'NT$'+v.toLocaleString(), font:{size:11} } },
+      y1:{ position:'right', min:0, max:1, grid:{display:false}, ticks:{ font:{size:11} } }
     }
   }
 });
 
-const donutLabels = ['膠原蛋白_轉換','益生菌_回購','葉黃素_新客','魚油_DPA','維他命C_促購','關鍵活力_品牌'];
-const donutData = [28.4,21.7,18.3,13.6,9.9,7.1];
-const donutColors = ['#2a78d6','#1baf7a','#eda100','#8b5cf6','#22c3d4','#ef6fa0'];
+const donutLabels = ['WP課程_副業接案','599課程','除錯銷售_0904','699課程','主機代管_互動','除錯流量_0827'];
+const donutData = [33.6,28.9,12.0,9.5,8.2,7.7];
+const donutColors = ['#2a78d6','#1baf7a','#e05a3a','#eda100','#8b5cf6','#22c3d4'];
 
 new Chart(document.getElementById('donutChart'), {
   type: 'doughnut',
