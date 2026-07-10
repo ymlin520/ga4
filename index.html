@@ -3,194 +3,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GOT YOU DESIGN 廣告數據分析</title>
+<title>NutriGlow 健萃生醫 · 廣告成效儀表板</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
   :root{
-    --ink:#141a26; --sub:#5b6472; --muted:#8a92a0;
-    --bg:#f5f6f8; --card:#ffffff; --line:#e4e7ec;
-    --blue:#2a78d6; --teal:#1baf7a; --coral:#e05a3a; --amber:#eda100; --violet:#4a3aa7;
+    --ink:#1f2432; --sub:#6b7280; --muted:#9aa1ac;
+    --page:#e9edfb; --card:#ffffff; --line:#eef0f5;
+    --blue:#2a78d6; --teal:#1baf7a; --amber:#eda100; --violet:#8b5cf6; --cyan:#22c3d4; --pink:#ef6fa0;
+    --green-badge:#e4f8ee; --green-ink:#1baf7a;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding:32px 20px 64px}
-  .wrap{max-width:960px;margin:0 auto}
+  body{font-family:'Noto Sans TC',sans-serif;background:var(--page);color:var(--ink);line-height:1.6}
   .num{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
-  header{margin-bottom:28px}
-  .eyebrow{font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
-  h1{font-size:26px;font-weight:700;letter-spacing:-.01em}
-  .period{font-size:13px;color:var(--sub);margin-top:4px}
-  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  .kpi .label{font-size:12px;color:var(--muted);margin-bottom:4px}
-  .kpi .value{font-size:22px;font-weight:700;letter-spacing:-.01em}
-  .kpi .unit{font-size:12px;font-weight:400;color:var(--sub);margin-left:2px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:20px}
-  .card h2{font-size:16px;font-weight:700;margin-bottom:2px}
-  .card .desc{font-size:13px;color:var(--sub);margin-bottom:16px}
-  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--sub);margin-bottom:10px}
-  .legend span{display:flex;align-items:center;gap:6px}
-  .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
-  .chartbox{position:relative;width:100%}
-  .funnel{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-  .frow{display:grid;grid-template-columns:130px 1fr 120px;align-items:center;gap:12px}
-  .frow .fl{font-size:13px;color:var(--sub)}
-  .fbar{height:30px;border-radius:6px;background:var(--blue);min-width:4px;display:flex;align-items:center;padding-left:10px;color:#fff;font-size:12px;font-weight:500}
-  .frow .fv{font-size:13px;text-align:right;color:var(--ink)}
-  .fdrop{font-size:12px;color:var(--coral);text-align:right;padding-right:2px;margin-top:-4px}
-  .break{background:#fdece7;border:1px dashed var(--coral)}
-  .break .fbar{background:var(--coral)}
-  .insights{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .insight{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:16px 18px}
-  .insight.warn{border-left-color:var(--coral)}
-  .insight.good{border-left-color:var(--teal)}
-  .insight h3{font-size:14px;font-weight:700;margin-bottom:4px}
-  .insight p{font-size:13px;color:var(--sub)}
-  footer{font-size:12px;color:var(--muted);margin-top:28px;text-align:center}
-  @media(max-width:720px){
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 56px}
+  .panel{background:var(--card);border-radius:20px;padding:26px 28px;box-shadow:0 1px 3px rgba(20,26,50,.05)}
+
+  /* connection header */
+  .connbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .conn-left{display:flex;align-items:center;gap:12px}
+  .conn-icon{width:34px;height:34px;border-radius:50%;background:var(--green-badge);display:flex;align-items:center;justify-content:center;color:var(--green-ink);flex-shrink:0}
+  .conn-icon svg{width:18px;height:18px}
+  .conn-title{font-size:15px;font-weight:700}
+  .conn-sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .conn-actions{display:flex;gap:10px}
+  .btn-ghost{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--sub);background:#f3f5f9;border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer}
+  .btn-ghost svg{width:14px;height:14px}
+  .btn-ghost:hover{background:#e9ecf3}
+
+  /* filters */
+  .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:16px;align-items:end;margin-bottom:24px}
+  .field label{display:block;font-size:12px;color:var(--sub);margin-bottom:6px}
+  .field select,.field input[type=date]{width:100%;font-size:14px;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .exports{display:flex;gap:10px}
+  .btn-export{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink);background:#f3f5f9;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+  .btn-export svg{width:14px;height:14px}
+
+  /* kpis */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .kpi-label{font-size:13px;font-weight:700;color:var(--ink)}
+  .kpi-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .kpi-icon svg{width:16px;height:16px}
+  .kpi-value{font-size:26px;font-weight:700;letter-spacing:-.01em}
+  .kpi-sub{font-size:12px;color:var(--muted);margin-top:4px}
+
+  /* charts row */
+  .charts{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-top:16px}
+  .chart-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+  .chart-card h2{font-size:16px;font-weight:700}
+  .chart-card .desc{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .chartbox{position:relative;width:100%;height:300px}
+  .donut-wrap{display:flex;align-items:center;gap:18px}
+  .donut-box{position:relative;width:180px;height:180px;flex-shrink:0}
+  .donut-legend{display:flex;flex-direction:column;gap:10px;font-size:13px}
+  .donut-legend .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .donut-legend .name{display:flex;align-items:center;gap:8px;color:var(--sub)}
+  .donut-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;flex-shrink:0}
+  .donut-legend .pct{font-weight:700;color:var(--ink);font-family:'IBM Plex Mono',monospace}
+
+  @media(max-width:900px){
+    .filters{grid-template-columns:1fr 1fr}
+    .exports{grid-column:1/-1}
     .kpis{grid-template-columns:repeat(2,1fr)}
-    .insights{grid-template-columns:1fr}
-    .frow{grid-template-columns:96px 1fr 90px}
-    body{padding:20px 12px 48px}
+    .charts{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="panel">
 
-<header>
-  <div class="eyebrow">Meta Ads · Got you desgin 帳號</div>
-  <h1>GOT YOU DESIGN 廣告數據分析</h1>
-  <div class="period">數據期間:2025/03 – 2026/07(歷史累計)· 目前所有活動皆為暫停狀態</div>
-</header>
+    <div class="connbar">
+      <div class="conn-left">
+        <div class="conn-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.6 9 8 11 4.4-2 8-6 8-11V5z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div>
+          <div class="conn-title">Facebook 已連線</div>
+          <div class="conn-sub">目前使用者:NutriGlow 廣告操作團隊</div>
+        </div>
+      </div>
+      <div class="conn-actions">
+        <button class="btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>重新授權</button>
+        <button class="btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>登出</button>
+      </div>
+    </div>
 
-<div class="kpis">
-  <div class="kpi"><div class="label">總花費</div><div class="value num">NT$66,509</div></div>
-  <div class="kpi"><div class="label">總曝光</div><div class="value num">376,028</div></div>
-  <div class="kpi"><div class="label">總點擊</div><div class="value num">8,814</div></div>
-  <div class="kpi"><div class="label">平均 CTR</div><div class="value num">2.34<span class="unit">%</span></div></div>
-  <div class="kpi"><div class="label">平均 CPC</div><div class="value num">NT$7.5</div></div>
-</div>
+    <div class="filters">
+      <div class="field">
+        <label>廣告帳號</label>
+        <select><option>NutriGlow 健萃生醫 | 保健食品 - TWD</option></select>
+      </div>
+      <div class="field">
+        <label>開始日期</label>
+        <input type="date" value="2026-06-02">
+      </div>
+      <div class="field">
+        <label>結束日期</label>
+        <input type="date" value="2026-07-01">
+      </div>
+      <div class="field">
+        <label>資料層級</label>
+        <select><option>Campaign</option><option>Ad Set</option><option>Ad</option></select>
+      </div>
+      <div class="exports">
+        <button class="btn-export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>PDF</button>
+        <button class="btn-export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>Excel</button>
+      </div>
+    </div>
 
-<div class="card">
-  <h2>各活動花費與點閱率(前 12 檔)</h2>
-  <div class="desc">課程類活動 CTR 明顯高於其他類型,素材與受眾方向正確;花費最高的兩檔佔總預算 41%。</div>
-  <div class="legend">
-    <span><i style="background:#2a78d6"></i>花費 NT$(千)</span>
-    <span><i style="background:#1baf7a"></i>CTR %</span>
-  </div>
-  <div class="chartbox" style="height:560px">
-    <canvas id="spendChart" role="img" aria-label="橫向長條圖:各廣告活動花費(千元)與 CTR 百分比">各活動花費與 CTR:WP課程副業接案 14.8千/1.89%、599課程 12.7千/4.70% 等。</canvas>
-  </div>
-</div>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-label">曝光次數</div><div class="kpi-icon" style="background:#eef1f5;color:#5b6472"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+        <div class="kpi-value num">2,986,420</div>
+        <div class="kpi-sub">廣告總曝光量</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-label">點擊次數</div><div class="kpi-icon" style="background:#eef1f5;color:#5b6472"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div></div>
+        <div class="kpi-value num">58,214</div>
+        <div class="kpi-sub">廣告總點擊量</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-label">CTR</div><div class="kpi-icon" style="background:#eef1f5;color:#5b6472"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div></div>
+        <div class="kpi-value num">1.95%</div>
+        <div class="kpi-sub">點擊率</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-label">花費</div><div class="kpi-icon" style="background:#e5f0fd;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div></div>
+        <div class="kpi-value num">$382,560</div>
+        <div class="kpi-sub">廣告總花費</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-label">ROAS</div><div class="kpi-icon" style="background:var(--green-badge);color:var(--green-ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div></div>
+        <div class="kpi-value num">3.18</div>
+        <div class="kpi-sub">投資報酬率</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-label">購買金額</div><div class="kpi-icon" style="background:#e5f0fd;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div>
+        <div class="kpi-value num">$1,216,540</div>
+        <div class="kpi-sub">轉換價值</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-label">購買次數</div><div class="kpi-icon" style="background:#f1ecfd;color:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div></div>
+        <div class="kpi-value num">1,284</div>
+        <div class="kpi-sub">購買轉換數</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><div class="kpi-label">CPA</div><div class="kpi-icon" style="background:#fdece2;color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div></div>
+        <div class="kpi-value num">$298</div>
+        <div class="kpi-sub">單次購買成本</div>
+      </div>
+    </div>
 
-<div class="card">
-  <h2>訊息型活動:每次對話成本(CPA)</h2>
-  <div class="desc">「副業接案」受眾成本最低且量最大,是最穩定的獲客受眾;「業主/品牌業主」受眾成本偏高。</div>
-  <div class="chartbox" style="height:300px">
-    <canvas id="cpaChart" role="img" aria-label="長條圖:各訊息型活動每次對話成本">副業接案 92-224 元、主機代管 241 元、業主 333 元、WP健檢 384 元。</canvas>
-  </div>
-</div>
+    <div class="charts">
+      <div class="chart-card">
+        <h2>每日趨勢</h2>
+        <div class="desc">花費、購買金額與 ROAS</div>
+        <div class="chartbox"><canvas id="trendChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h2>Campaign 花費佔比</h2>
+        <div class="desc">依花費排序顯示前 6 名</div>
+        <div class="donut-wrap">
+          <div class="donut-box"><canvas id="donutChart"></canvas></div>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+      </div>
+    </div>
 
-<div class="card">
-  <h2>599 課程轉換漏斗(0613 活動)</h2>
-  <div class="desc">廣告端表現優異,轉換斷點在「開始結帳 → 完成購買」這一段。</div>
-  <div class="funnel">
-    <div class="frow"><div class="fl">曝光</div><div class="fbar" style="width:100%">37,729</div><div class="fv num">CPM NT$337</div></div>
-    <div class="frow"><div class="fl">點擊</div><div class="fbar" style="width:38%">1,775</div><div class="fv num">CTR 4.70%</div></div>
-    <div class="fdrop">▼ 點擊 → 結帳 2.4%</div>
-    <div class="frow"><div class="fl">開始結帳</div><div class="fbar" style="width:11%">42</div><div class="fv num">NT$303/次</div></div>
-    <div class="fdrop">▼ 結帳完成率趨近 0 ── 核心斷點</div>
-    <div class="frow break"><div class="fl">完成購買</div><div class="fbar" style="width:4%">≈0</div><div class="fv num" style="color:var(--coral)">未追到購買</div></div>
   </div>
-</div>
-
-<div class="card">
-  <h2>銷售型活動:單次成果成本比較</h2>
-  <div class="desc">同為銷售目標,成本落差極大;0904 除錯銷售與 699 課程的轉換成本已不具投放效益。</div>
-  <div class="chartbox" style="height:260px">
-    <canvas id="salesChart" role="img" aria-label="長條圖:銷售型活動單次成果成本">5/23 加購 185 元、599 結帳 303 元、0904 加購 2655 元、699 購買 4160 元。</canvas>
-  </div>
-</div>
-
-<div class="insights">
-  <div class="insight good">
-    <h3>課程廣告素材是資產</h3>
-    <p>599 / 699 / 12月課程 CTR 全在 4.5–5.5%,CPC 僅 NT$4–7,遠優於帳號平均。素材與受眾已驗證,可直接沿用到 v2 重啟。</p>
-  </div>
-  <div class="insight warn">
-    <h3>結帳流程是最大漏洞</h3>
-    <p>599 課程 42 次開始結帳幾乎零購買、699 花 NT$4,160 只換 1 筆。修結帳頁(減少欄位、行動支付、棄單挽回)優先於加預算。</p>
-  </div>
-  <div class="insight good">
-    <h3>「副業接案」是最佳訊息受眾</h3>
-    <p>每次對話 NT$92–224,量大且穩定;「業主/品牌業主」受眾 NT$333–384,建議降低比重或改素材切角。</p>
-  </div>
-  <div class="insight">
-    <h3>便宜流量沒有被接住</h3>
-    <p>0827 除錯流量單次點擊僅 NT$6(585 次點擊),但同主題銷售活動單次加購要 NT$2,655。建議對這批流量做再行銷,而非重新冷啟動。</p>
-  </div>
-</div>
-
-<footer>資料來源:Meta Ads API · Got you desgin 廣告帳號 · 產出日期 2026/07/04</footer>
 </div>
 
 <script>
 Chart.defaults.font.family = "'Noto Sans TC', sans-serif";
-Chart.defaults.color = '#8a92a0';
+Chart.defaults.color = '#9aa1ac';
 
-new Chart(document.getElementById('spendChart'), {
-  type: 'bar',
+const days = ['2026-06-02','2026-06-03','2026-06-04','2026-06-05','2026-06-06','2026-06-07','2026-06-08','2026-06-09','2026-06-10','2026-06-11','2026-06-12','2026-06-13','2026-06-14'];
+const spend    = [22000,27000,32000,29000,24000,27000,30000,27000,29000,31000,29000,27000,25000];
+const purchase = [42000,65000,82000,70000,55000,62000,74000,66000,58000,62000,57000,60000,46000];
+const roas     = [26000,36000,42000,38000,32000,36000,40000,37000,35000,38000,36000,34000,32000];
+
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
   data: {
-    labels: ['WP課程·副業接案 3/22','599課程 0613','網站除錯銷售 0904','699課程 0705','主機代管互動 4/18','除錯流量 0827','銷售活動 5/23','課程 12/08','WP課程·業主 3/22','流量活動 10/03','主機代管流量 4/15','除錯+健檢互動 9/15'],
+    labels: days,
     datasets: [
-      { label:'花費(千)', data:[14.8,12.7,5.3,4.2,3.6,3.4,3.3,2.8,2.3,2.2,1.7,1.6], backgroundColor:'#2a78d6', borderRadius:4, maxBarThickness:14 },
-      { label:'CTR %', data:[1.89,4.70,2.70,4.87,2.99,1.85,4.57,5.46,2.51,2.59,1.30,0.65], backgroundColor:'#1baf7a', borderRadius:4, maxBarThickness:14 }
+      { label:'花費 (TWD)', data:spend, borderColor:'#2a78d6', backgroundColor:'#2a78d6', tension:.4, pointRadius:0, borderWidth:2 },
+      { label:'購買金額 (TWD)', data:purchase, borderColor:'#1baf7a', backgroundColor:'#1baf7a', tension:.4, pointRadius:0, borderWidth:2 },
+      { label:'ROAS', data:roas, borderColor:'#eda100', backgroundColor:'#eda100', tension:.4, pointRadius:0, borderWidth:2 }
     ]
   },
   options: {
-    indexAxis:'y', responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{callbacks:{label:(c)=> c.datasetIndex===0 ? ' 花費 NT$'+(c.raw*1000).toLocaleString() : ' CTR '+c.raw+'%'}} },
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, pointStyle:'circle', font:{size:12} } } },
     scales:{
-      x:{ grid:{color:'#eef0f3'}, ticks:{font:{size:11}} },
-      y:{ grid:{display:false}, ticks:{font:{size:12}, color:'#5b6472'} }
+      x:{ grid:{display:false}, ticks:{ maxTicksLimit:7, font:{size:11} } },
+      y:{ grid:{color:'#f1f2f5'}, ticks:{ callback:(v)=>v.toLocaleString(), font:{size:11} } }
     }
   }
 });
 
-new Chart(document.getElementById('cpaChart'), {
-  type: 'bar',
-  data: {
-    labels:['副業接案 3/12','副業接案 3/15','WP課程·品牌業主','副業接案 3/22','主機代管 4/18','WP課程·業主','WP健檢 3/17'],
-    datasets:[{ label:'每次對話成本', data:[92,149,200,224,241,333,384],
-      backgroundColor:['#1baf7a','#1baf7a','#eda100','#1baf7a','#2a78d6','#eda100','#e05a3a'],
-      borderRadius:4, maxBarThickness:40 }]
-  },
+const donutLabels = ['膠原蛋白_轉換','益生菌_回購','葉黃素_新客','魚油_DPA','維他命C_促購','關鍵活力_品牌'];
+const donutData = [28.4,21.7,18.3,13.6,9.9,7.1];
+const donutColors = ['#2a78d6','#1baf7a','#eda100','#8b5cf6','#22c3d4','#ef6fa0'];
+
+new Chart(document.getElementById('donutChart'), {
+  type: 'doughnut',
+  data: { labels: donutLabels, datasets:[{ data: donutData, backgroundColor: donutColors, borderWidth:3, borderColor:'#fff' }] },
   options: {
-    responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{callbacks:{label:(c)=>' NT$'+c.raw+' /對話'}} },
-    scales:{
-      x:{ grid:{display:false}, ticks:{font:{size:11}, maxRotation:45, autoSkip:false} },
-      y:{ grid:{color:'#eef0f3'}, ticks:{callback:(v)=>'NT$'+v, font:{size:11}} }
-    }
+    responsive:true, maintainAspectRatio:false, cutout:'68%',
+    plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label:(c)=>' '+c.label+' '+c.raw+'%' } } }
   }
 });
 
-new Chart(document.getElementById('salesChart'), {
-  type: 'bar',
-  data: {
-    labels:['5/23 銷售(加購)','599課程(開始結帳)','0904 除錯(加購)','699課程(購買)'],
-    datasets:[{ label:'單次成果成本', data:[185,303,2655,4160],
-      backgroundColor:['#1baf7a','#2a78d6','#e05a3a','#e05a3a'], borderRadius:4, maxBarThickness:56 }]
-  },
-  options: {
-    responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{callbacks:{label:(c)=>' NT$'+c.raw.toLocaleString()+' /次'}} },
-    scales:{
-      x:{ grid:{display:false}, ticks:{font:{size:12}} },
-      y:{ grid:{color:'#eef0f3'}, ticks:{callback:(v)=>'NT$'+v.toLocaleString(), font:{size:11}} }
-    }
-  }
+const legendEl = document.getElementById('donutLegend');
+donutLabels.forEach((label,i)=>{
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `<span class="name"><i style="background:${donutColors[i]}"></i>${label}</span><span class="pct">${donutData[i]}%</span>`;
+  legendEl.appendChild(row);
 });
 </script>
 </body>
